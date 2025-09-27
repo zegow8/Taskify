@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/background_light"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <!-- Card Container -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_login_card"
+            android:padding="28dp"
+            android:elevation="6dp"
+            android:gravity="center">
+
+            <!-- Title -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tambah Materi Baru"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="@color/maroon_primary"
+                android:layout_marginBottom="32dp"
+                android:letterSpacing="0.02"
+                android:background="@drawable/bg_title_decoration"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="12dp"
+                android:minHeight="48dp"
+                android:gravity="center"
+                android:contentDescription="Judul form tambah materi" />
+
+            <!-- Nama Pelajaran Input -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:hint="Nama Pelajaran"
+                app:boxStrokeColor="@color/maroon_primary"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:errorTextColor="@color/maroon_dark"
+                app:helperText="Contoh: Matematika, Fisika, Bahasa Indonesia">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etNamaPelajaran"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:textSize="16sp"
+                    android:padding="16dp"
+                    android:background="@drawable/bg_edittext"
+                    android:importantForAutofill="yes"
+                    android:hint="Nama Pelajaran"
+                    android:minHeight="56dp" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Judul Materi Input -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:hint="Judul Materi"
+                app:boxStrokeColor="@color/maroon_primary"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:errorTextColor="@color/maroon_dark"
+                app:helperText="Judul pokok bahasan materi">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etJudulMateri"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:textSize="16sp"
+                    android:padding="16dp"
+                    android:background="@drawable/bg_edittext"
+                    android:importantForAutofill="yes"
+                    android:hint="Judul Materi"
+                    android:minHeight="56dp" />
+
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Deskripsi Materi Input -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:hint="Deskripsi Materi"
+                app:boxStrokeColor="@color/maroon_primary"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:errorTextColor="@color/maroon_dark"
+                app:helperText="Deskripsi lengkap tentang materi">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etDeskripsi"
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:gravity="top"
+                    android:inputType="textMultiLine"
+                    android:textSize="16sp"
+                    android:padding="16dp"
+                    android:background="@drawable/bg_edittext"
+                    android:importantForAutofill="yes"
+                    android:hint="Deskripsi Materi"
+                    android:minHeight="120dp"
+                    android:lines="4"
+                    android:maxLines="6"
+                    android:scrollbars="vertical" />
+
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Guru Pengajar Input -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:hint="Guru Pengajar"
+                app:boxStrokeColor="@color/maroon_primary"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:errorTextColor="@color/maroon_dark"
+                app:helperText="Nama guru yang mengajar">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etGuruPengajar"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:textSize="16sp"
+                    android:padding="16dp"
+                    android:background="@drawable/bg_edittext"
+                    android:importantForAutofill="yes"
+                    android:hint="Nama Guru Pengajar"
+                    android:minHeight="56dp" />
+
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Deadline Input -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="28dp"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:hint="Deadline"
+                app:boxStrokeColor="@color/maroon_primary"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:errorTextColor="@color/maroon_dark"
+                app:helperText="Format: YYYY-MM-DD (contoh: 2024-12-31)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etDeadline"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:textSize="16sp"
+                    android:padding="16dp"
+                    android:background="@drawable/bg_edittext"
+                    android:importantForAutofill="yes"
+                    android:hint="Deadline"
+                    android:minHeight="56dp" />
+
+
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Simpan Button -->
+            <Button
+                android:id="@+id/btnSave"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Simpan Materi"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_light"
+                android:background="@drawable/bg_button_maroon"
+                android:stateListAnimator="@null"
+                android:elevation="4dp"
+                android:contentDescription="Tombol untuk menyimpan materi baru"
+                android:minHeight="56dp"
+                android:focusable="true"
+                android:clickable="true" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

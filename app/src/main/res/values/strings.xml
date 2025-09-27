@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">RUANGMURID</string>
+    <string name="login">Login</string>
+    <string name="register">Daftar</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="email">Email</string>
+    <string name="confirm_password">Konfirmasi Password</string>
+    <string name="nama_pelajaran">Nama Pelajaran</string>
+    <string name="judul_materi">Judul Materi</string>
+    <string name="deskripsi">Deskripsi</string>
+    <string name="guru_pengajar">Guru Pengajar</string>
+    <string name="deadline">Deadline</string>
+    <string name="simpan">Simpan</string>
+    <string name="edit">Edit</string>
+    <string name="hapus">Hapus</string>
+    <string name="catatan_guru">Catatan Guru</string>
+    <string name="komentar_kelas">Komentar Kelas</string>
+</resources>

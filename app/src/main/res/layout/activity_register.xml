@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/background_light">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center">
+
+        <!-- Card Container -->
+        <LinearLayout
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_login_card"
+            android:padding="32dp"
+            android:elevation="8dp"
+            android:gravity="center">
+
+            <!-- Title -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Daftar RUANGMURID"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="@color/maroon_primary"
+                android:layout_marginBottom="40dp"
+                android:letterSpacing="0.03"
+                android:background="@drawable/bg_title_decoration"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                android:minHeight="48dp"
+            android:gravity="center" />
+
+            <!-- Username Input -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:hint="Username"
+                app:boxStrokeColor="@color/maroon_primary"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:errorTextColor="@color/maroon_dark"
+                app:helperTextTextColor="@color/maroon_light">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etUsername"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:textSize="16sp"
+                    android:padding="16dp"
+                    android:background="@drawable/bg_edittext"
+                    android:importantForAutofill="yes"
+                    android:hint="Username"
+                    android:minHeight="56dp" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Email Input -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:hint="Email"
+                app:boxStrokeColor="@color/maroon_primary"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:errorTextColor="@color/maroon_dark"
+                app:helperText="Contoh: nama@email.com">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:inputType="textEmailAddress"
+                    android:textSize="16sp"
+                    android:padding="16dp"
+                    android:background="@drawable/bg_edittext"
+                    android:importantForAutofill="yes"
+                    android:hint="Email"
+                    android:minHeight="56dp" />
+
+
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Password Input -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:hint="Password"
+                app:boxStrokeColor="@color/maroon_primary"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:errorTextColor="@color/maroon_dark"
+                app:helperText="Minimal 8 karakter"
+                app:passwordToggleEnabled="true"
+                app:passwordToggleTint="@color/maroon_primary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:inputType="textPassword"
+                    android:textSize="16sp"
+                    android:padding="16dp"
+                    android:background="@drawable/bg_edittext"
+                    android:importantForAutofill="yes"
+                    android:hint="Password"
+                    android:minHeight="56dp" />
+
+
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Confirm Password Input -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="28dp"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:hint="Konfirmasi Password"
+                app:boxStrokeColor="@color/maroon_primary"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:errorTextColor="@color/maroon_dark"
+                app:passwordToggleEnabled="true"
+                app:passwordToggleTint="@color/maroon_primary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etConfirmPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:inputType="textPassword"
+                    android:textSize="16sp"
+                    android:padding="16dp"
+                    android:background="@drawable/bg_edittext"
+                    android:importantForAutofill="yes"
+                    android:hint="Konfirmasi Password"
+                    android:minHeight="56dp" />
+
+
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Register Button -->
+            <Button
+                android:id="@+id/btnRegister"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Daftar"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_light"
+                android:background="@drawable/bg_button_maroon"
+                android:stateListAnimator="@null"
+                android:elevation="4dp"
+                android:layout_marginBottom="16dp"
+                android:contentDescription="Tombol untuk mendaftar akun baru"
+                android:minHeight="56dp"
+                android:focusable="true"
+                android:clickable="true" />
+
+            <!-- Login Link -->
+            <TextView
+                android:id="@+id/tvLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sudah punya akun? Login di sini"
+                android:textColor="@color/maroon_primary"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="16dp"
+                android:minHeight="48dp"
+                android:background="@drawable/bg_register_link"
+                android:gravity="center"
+            android:contentDescription="Link untuk menuju halaman login" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

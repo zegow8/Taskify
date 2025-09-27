@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_light"
+    android:contentDescription="Halaman daftar item dengan floating action button">
+
+    <!-- RecyclerView dengan empty state support -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingTop="8dp"
+        android:paddingBottom="88dp"
+        android:scrollbars="vertical"
+        android:contentDescription="Daftar item yang dapat di-scroll"
+        android:background="@drawable/bg_recyclerview_main" />
+
+    <!-- Empty State View -->
+    <LinearLayout
+        android:id="@+id/emptyStateView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="32dp"
+        android:visibility="gone"
+        android:contentDescription="Tampilan ketika tidak ada item">
+
+        <ImageView
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:src="@drawable/ic_empty_state"
+            android:contentDescription="Ilustrasi keadaan kosong"
+            app:tint="@color/maroon_primary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Belum Ada Item"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/maroon_primary"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:contentDescription="Teks judul keadaan kosong" />
+
+        <TextView
+            android:layout_width="280dp"
+            android:layout_height="wrap_content"
+            android:text="Tekan tombol tambah di bawah untuk menambahkan item pertama Anda"
+            android:textSize="14sp"
+            android:textColor="@color/maroon_light"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:contentDescription="Instruksi untuk menambahkan item baru" />
+
+    </LinearLayout>
+
+    <!-- Custom Floating Action Button -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAdd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="24dp"
+        android:minHeight="56dp"
+        android:minWidth="56dp"
+        app:backgroundTint="@color/maroon_primary"
+        app:iconTint="@color/white"
+        app:rippleColor="@color/maroon_dark"
+        app:borderWidth="0dp"
+        app:elevation="8dp"
+        app:maxImageSize="28dp"
+        app:fabSize="normal"
+        android:src="@drawable/ic_add_white"
+        android:contentDescription="Tombol untuk menambahkan item baru" />
+
+    <!-- Extended FAB untuk aksi tambahan -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabFilter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentStart="true"
+        android:layout_margin="24dp"
+        android:minHeight="48dp"
+        android:minWidth="48dp"
+        app:backgroundTint="@color/white"
+        android:textColor="@color/maroon_primary"
+        app:iconTint="@color/maroon_primary"
+        app:rippleColor="@color/maroon_light"
+        app:elevation="6dp"
+        app:icon="@drawable/ic_filter"
+        android:text="Filter"
+        android:visibility="gone"
+        android:contentDescription="Tombol untuk memfilter daftar item" />
+
+</RelativeLayout>
