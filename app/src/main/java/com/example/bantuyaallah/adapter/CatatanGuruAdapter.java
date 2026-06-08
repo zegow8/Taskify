@@ -42,12 +42,7 @@ public class CatatanGuruAdapter extends RecyclerView.Adapter<CatatanGuruAdapter.
         CatatanGuru catatan = catatanList.get(position);
         holder.tvCatatan.setText(catatan.getCatatan());
 
-        if (catatan.getKomentarKelas() != null && !catatan.getKomentarKelas().isEmpty()) {
-            holder.tvKomentarKelas.setText("Komentar: " + catatan.getKomentarKelas());
-            holder.tvKomentarKelas.setVisibility(View.VISIBLE);
-        } else {
-            holder.tvKomentarKelas.setVisibility(View.GONE);
-        }
+
 
         if (catatan.getTimestamp() != null) {
             holder.tvTimestamp.setText("Waktu: " + catatan.getTimestamp());
@@ -74,12 +69,11 @@ public class CatatanGuruAdapter extends RecyclerView.Adapter<CatatanGuruAdapter.
     }
 
     public class ViewHolder extends RecyclerView.ViewHolder {
-        TextView tvCatatan, tvKomentarKelas, tvTimestamp;
+        TextView tvCatatan, tvTimestamp;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
             tvCatatan = itemView.findViewById(R.id.tvCatatan);
-            tvKomentarKelas = itemView.findViewById(R.id.tvKomentarKelas);
             tvTimestamp = itemView.findViewById(R.id.tvTimestamp);
 
             itemView.findViewById(R.id.btnEdit).setOnClickListener(v -> {

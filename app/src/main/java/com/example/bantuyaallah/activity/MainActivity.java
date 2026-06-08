@@ -36,6 +36,15 @@ public class MainActivity extends AppCompatActivity {
         viewPager = findViewById(R.id.viewPager);
         tabLayout = findViewById(R.id.tabLayout);
 
+        // Request notification permission for Android 13+
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            if (androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS) 
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                androidx.core.app.ActivityCompat.requestPermissions(this, 
+                        new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 101);
+            }
+        }
+
         setupViewPager();
     }
     private void setupViewPager() {
@@ -44,10 +53,16 @@ public class MainActivity extends AppCompatActivity {
 
         new TabLayoutMediator(tabLayout, viewPager,
                 (tab, position) -> {
-                    if (position == 0) {
-                        tab.setText("Materi");
-                    } else {
-                        tab.setText("Catatan Guru");
+                    switch (position) {
+                        case 0:
+                            tab.setText(getString(R.string.tugas_belum_kelar));
+                            break;
+                        case 1:
+                            tab.setText(getString(R.string.tugas_dah_kelar));
+                            break;
+                        case 2:
+                            tab.setText(getString(R.string.catatan_guru));
+                            break;
                     }
                 }
         ).attach();
@@ -80,13 +95,47 @@ public class MainActivity extends AppCompatActivity {
         return true;
     }
 
+    public void refreshAllTabs() {
+        if (viewPager != null && viewPager.getAdapter() instanceof ViewPagerAdapter) {
+            ViewPagerAdapter adapter = (ViewPagerAdapter) viewPager.getAdapter();
+            
+            androidx.fragment.app.Fragment fragment0 = adapter.getRegisteredFragment(0);
+            if (fragment0 instanceof com.example.bantuyaallah.fragment.MateriFragment) {
+                ((com.example.bantuyaallah.fragment.MateriFragment) fragment0).refreshData();
+            }
+            
+            androidx.fragment.app.Fragment fragment1 = adapter.getRegisteredFragment(1);
+            if (fragment1 instanceof com.example.bantuyaallah.fragment.TugasDahKelarFragment) {
+                ((com.example.bantuyaallah.fragment.TugasDahKelarFragment) fragment1).refreshData();
+            }
+            
+            androidx.fragment.app.Fragment fragment2 = adapter.getRegisteredFragment(2);
+            if (fragment2 instanceof com.example.bantuyaallah.fragment.CatatanGuruFragment) {
+                ((com.example.bantuyaallah.fragment.CatatanGuruFragment) fragment2).refreshData();
+            }
+        }
+    }
+
     private void performSearch(String query) {
-        // Kirim query search ke fragment yang aktif
-        // Anda perlu mengimplementasikan komunikasi antara activity dan fragment
-        // Contoh sederhana:
-        if (viewPager.getCurrentItem() == 0) {
-            // Jika di tab Materi, kirim event search ke MateriFragment
-            // Implementasi lebih lanjut diperlukan untuk komunikasi fragment-activity
+        if (viewPager != null && viewPager.getAdapter() instanceof ViewPagerAdapter) {
+            ViewPagerAdapter adapter = (ViewPagerAdapter) viewPager.getAdapter();
+            int currentItem = viewPager.getCurrentItem();
+            if (currentItem == 0) {
+                androidx.fragment.app.Fragment fragment = adapter.getRegisteredFragment(0);
+                if (fragment instanceof com.example.bantuyaallah.fragment.MateriFragment) {
+                    ((com.example.bantuyaallah.fragment.MateriFragment) fragment).performSearch(query);
+                }
+            } else if (currentItem == 1) {
+                androidx.fragment.app.Fragment fragment = adapter.getRegisteredFragment(1);
+                if (fragment instanceof com.example.bantuyaallah.fragment.TugasDahKelarFragment) {
+                    ((com.example.bantuyaallah.fragment.TugasDahKelarFragment) fragment).performSearch(query);
+                }
+            } else if (currentItem == 2) {
+                androidx.fragment.app.Fragment fragment = adapter.getRegisteredFragment(2);
+                if (fragment instanceof com.example.bantuyaallah.fragment.CatatanGuruFragment) {
+                    ((com.example.bantuyaallah.fragment.CatatanGuruFragment) fragment).performSearch(query);
+                }
+            }
         }
     }
 

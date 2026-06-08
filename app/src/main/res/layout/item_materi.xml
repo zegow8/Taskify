@@ -5,10 +5,9 @@
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="12dp"
     android:layout_marginVertical="6dp"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="4dp"
-    app:cardBackgroundColor="@color/white"
-    app:cardPreventCornerOverlap="true"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="3dp"
+    app:cardBackgroundColor="@color/card_bg_white"
     android:focusable="true"
     android:clickable="true"
     android:foreground="?attr/selectableItemBackground"
@@ -18,180 +17,189 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp"
-        android:background="@drawable/bg_card_materi_white">
+        android:padding="16dp">
 
-        <!-- Header dengan icon pelajaran -->
-        <LinearLayout
+        <!-- Header: Pelajaran & Checkbox Selesai -->
+        <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="12px">
-
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_subject"
-                android:tint="@color/maroon_primary"
-                android:contentDescription="Icon pelajaran"
-                android:layout_marginEnd="10dp" />
+            android:layout_marginBottom="8dp">
 
             <TextView
                 android:id="@+id/tvNamaPelajaran"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:layout_alignParentStart="true"
+                android:layout_toStartOf="@id/cbDone"
                 android:text="Nama Pelajaran"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="@color/maroon_primary"
-                android:minHeight="28dp"
-                android:gravity="center_vertical" />
+                android:ellipsize="end"
+                android:maxLines="1" />
 
-        </LinearLayout>
+            <CheckBox
+                android:id="@+id/cbDone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:buttonTint="@color/maroon_primary"
+                android:contentDescription="Tandai tugas ini selesai" />
 
-        <!-- Judul Materi -->
+        </RelativeLayout>
+
+        <!-- Badges row: Jenis Tugas & Kelompok/Individu -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="8px">
+            android:layout_marginBottom="8dp">
 
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:src="@drawable/ic_title"
-                android:tint="@color/maroon_dark"
-                android:contentDescription="Icon judul"
-                android:layout_marginEnd="8dp" />
-
+            <!-- Badge: Jenis Tugas (User filled) -->
             <TextView
-                android:id="@+id/tvJudulMateri"
-                android:layout_width="0dp"
+                android:id="@+id/badgeJenisTugas"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Judul Materi"
-                android:textSize="16sp"
-                android:textColor="@color/maroon_dark"
-                android:minHeight="24dp"
-                android:gravity="center_vertical" />
+                android:text="Tugas Harian"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/white"
+                android:background="@drawable/bg_deadline_maroon"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp"
+                android:layout_marginEnd="6dp" />
+
+            <!-- Badge: Kelompok/Individu - FIXED -->
+            <TextView
+                android:id="@+id/badgeKelompok"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Kelompok"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_dark"
+                android:background="@drawable/bg_badge_kelompok"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp" />
 
         </LinearLayout>
+
+        <!-- Judul PR / Tugas -->
+        <TextView
+            android:id="@+id/tvJudulMateri"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Judul PR / Tugas"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_dark"
+            android:layout_marginBottom="6dp" />
+
+        <!-- Halaman PR -->
+        <TextView
+            android:id="@+id/tvHalaman"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Halaman: 12-14"
+            android:textSize="13sp"
+            android:textColor="@color/text_dark"
+            android:layout_marginBottom="4dp" />
 
         <!-- Guru Pengajar -->
-        <LinearLayout
+        <TextView
+            android:id="@+id/tvGuruPengajar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="8px">
+            android:text="Guru: Pak Eko"
+            android:textSize="13sp"
+            android:textColor="@color/text_dark"
+            android:layout_marginBottom="4dp" />
 
-            <ImageView
-                android:layout_width="18dp"
-                android:layout_height="18dp"
-                android:src="@drawable/ic_teacher"
-                android:tint="@color/maroon_dark"
-                android:contentDescription="Icon guru"
-                android:layout_marginEnd="8dp" />
+        <!-- Anggota Kelompok (Hanya tampil jika tugas kelompok) -->
+        <TextView
+            android:id="@+id/tvAnggotaKelompok"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Anggota: Adi, Budi, Cici"
+            android:textSize="13sp"
+            android:textColor="@color/maroon_dark"
+            android:textStyle="italic"
+            android:layout_marginBottom="8dp"
+            android:visibility="gone" />
 
-            <TextView
-                android:id="@+id/tvGuruPengajar"
-                android:layout_width="0dp"
+        <!-- Divider line -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#FFE0D0D0"
+            android:layout_marginVertical="8dp" />
+
+        <!-- Bottom row: Deadline + Action Buttons -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Deadline layout (Left) -->
+            <LinearLayout
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Guru Pengajar"
-                android:textSize="14sp"
-                android:textColor="@color/maroon_dark"
-                android:minHeight="22dp"
-                android:gravity="center_vertical" />
+                android:orientation="vertical"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true">
 
-        </LinearLayout>
+                <TextView
+                    android:id="@+id/tvDeadline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Deadline: 2026-06-10"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_dark" />
 
-        <!-- Deadline dengan highlight maroon -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="16px"
-            android:background="@drawable/bg_deadline_maroon"
-            android:padding="10dp"
-            android:paddingStart="8dp"
-            android:paddingEnd="8dp">
+                <!-- Countdown Text (e.g., "2 hari lagi", "Besok") -->
+                <TextView
+                    android:id="@+id/tvCountdown"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="2 hari lagi"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/maroon_light" />
 
-            <ImageView
-                android:layout_width="18dp"
-                android:layout_height="18dp"
-                android:src="@drawable/ic_deadline"
-                android:tint="@color/white"
-                android:contentDescription="Icon deadline"
-                android:layout_marginEnd="8dp" />
+            </LinearLayout>
 
-            <TextView
-                android:id="@+id/tvDeadline"
-                android:layout_width="0dp"
+            <!-- Buttons Layout (Right) -->
+            <LinearLayout
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Deadline: 2024-12-31"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:textColor="@color/white"
-                android:minHeight="22dp"
-                android:gravity="center_vertical" />
+                android:orientation="horizontal"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true">
 
-        </LinearLayout>
+                <!-- Edit Button -->
+                <ImageButton
+                    android:id="@+id/btnEdit"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@android:drawable/ic_menu_edit"
+                    android:tint="@color/maroon_primary"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Edit tugas"
+                    android:layout_marginEnd="8dp" />
 
-        <!-- Action Buttons -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center"
-            android:minHeight="48dp">
+                <!-- Delete Button -->
+                <ImageButton
+                    android:id="@+id/btnDelete"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@android:drawable/ic_menu_delete"
+                    android:tint="@color/maroon_light"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Hapus tugas" />
 
-            <!-- Edit Button - Outline Maroon -->
-            <Button
-                android:id="@+id/btnEdit"
-                android:layout_width="0dp"
-                android:layout_height="40dp"
-                android:layout_weight="1"
-                android:layout_marginEnd="6dp"
-                android:text="✏️ Edit"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:textColor="@color/maroon_primary"
-                android:background="@drawable/bg_button_outline_maroon"
-                android:stateListAnimator="@null"
-                android:elevation="2dp"
-                android:contentDescription="Tombol edit materi"
-                android:minHeight="40dp"
-                android:minWidth="80dp"
-                android:gravity="center"
-                android:paddingHorizontal="12dp" />
+            </LinearLayout>
 
-            <!-- Delete Button - Solid Maroon -->
-            <Button
-                android:id="@+id/btnDelete"
-                android:layout_width="0dp"
-                android:layout_height="40dp"
-                android:layout_weight="1"
-                android:layout_marginStart="6dp"
-                android:text="🗑️ Hapus"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:textColor="@color/white"
-                android:background="@drawable/bg_button_maroon_solid"
-                android:stateListAnimator="@null"
-                android:elevation="2dp"
-                android:contentDescription="Tombol hapus materi"
-                android:minHeight="40dp"
-                android:minWidth="80dp"
-                android:gravity="center"
-                android:paddingHorizontal="12dp" />
-
-        </LinearLayout>
+        </RelativeLayout>
 
     </LinearLayout>
 

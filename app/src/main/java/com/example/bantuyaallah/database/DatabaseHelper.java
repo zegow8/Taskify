@@ -13,7 +13,7 @@ import java.util.List;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "ruangmurid.db";
-    private static final int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 3; // Incremented to 3 for schema updates
 
     // Table Users
     private static final String TABLE_USERS = "users";
@@ -22,20 +22,25 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String COLUMN_PASSWORD = "password";
     private static final String COLUMN_EMAIL = "email";
 
-    // Table Materi
+    // Table Materi (PR Tasks)
     private static final String TABLE_MATERI = "materi";
     private static final String COLUMN_MATERI_ID = "materi_id";
     private static final String COLUMN_NAMA_PELAJARAN = "nama_pelajaran";
     private static final String COLUMN_JUDUL_MATERI = "judul_materi";
+    private static final String COLUMN_HALAMAN = "halaman";
     private static final String COLUMN_DESKRIPSI = "deskripsi";
     private static final String COLUMN_GURU_PENGAJAR = "guru_pengajar";
     private static final String COLUMN_DEADLINE = "deadline";
+    private static final String COLUMN_JENIS_TUGAS = "jenis_tugas";
+    private static final String COLUMN_IS_KELOMPOK = "is_kelompok";
+    private static final String COLUMN_ANGGOTA_KELOMPOK = "anggota_kelompok";
+    private static final String COLUMN_STATUS_SELESAI = "status_selesai";
 
-    // Table CatatanGuru
+    // Table CatatanGuru (Catatan Motivasi)
     private static final String TABLE_CATATAN_GURU = "catatan_guru";
     private static final String COLUMN_CATATAN_ID = "catatan_id";
     private static final String COLUMN_CATATAN = "catatan";
-    private static final String COLUMN_KOMMENTAR_KELAS = "komentar_kelas";
+    private static final String COLUMN_KOMMENTAR_KELAS = "komentar_kelas"; // Keep column name to avoid errors, but use it as title or leave empty
     private static final String COLUMN_TIMESTAMP = "timestamp";
 
     public DatabaseHelper(Context context) {
@@ -57,9 +62,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 + COLUMN_MATERI_ID + " INTEGER PRIMARY KEY AUTOINCREMENT,"
                 + COLUMN_NAMA_PELAJARAN + " TEXT,"
                 + COLUMN_JUDUL_MATERI + " TEXT,"
+                + COLUMN_HALAMAN + " TEXT,"
                 + COLUMN_DESKRIPSI + " TEXT,"
                 + COLUMN_GURU_PENGAJAR + " TEXT,"
-                + COLUMN_DEADLINE + " TEXT" + ")";
+                + COLUMN_DEADLINE + " TEXT,"
+                + COLUMN_JENIS_TUGAS + " TEXT,"
+                + COLUMN_IS_KELOMPOK + " INTEGER DEFAULT 0,"
+                + COLUMN_ANGGOTA_KELOMPOK + " TEXT,"
+                + COLUMN_STATUS_SELESAI + " INTEGER DEFAULT 0" + ")";
         db.execSQL(CREATE_MATERI_TABLE);
 
         // Create catatan_guru table
@@ -73,20 +83,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // Hati-hati coy, jangan drop table yang sudah ada data
-        if (oldVersion < 2) {
-            // Upgrade dari version 1 ke 2 - tambah table catatan_guru
-            String CREATE_CATATAN_GURU_TABLE = "CREATE TABLE " + TABLE_CATATAN_GURU + "("
-                    + COLUMN_CATATAN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT,"
-                    + COLUMN_CATATAN + " TEXT,"
-                    + COLUMN_KOMMENTAR_KELAS + " TEXT,"
-                    + COLUMN_TIMESTAMP + " DATETIME DEFAULT CURRENT_TIMESTAMP" + ")";
-            db.execSQL(CREATE_CATATAN_GURU_TABLE);
-        }
-        // Untuk version upgrade selanjutnya bisa ditambah di sini
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_USERS);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_MATERI);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_CATATAN_GURU);
+        onCreate(db);
     }
 
-    // User operations - TETAP SAMA
+    // User operations
     public boolean addUser(User user) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
@@ -124,24 +127,31 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return count > 0;
     }
 
-    // Materi operations - TETAP SAMA
+    // Materi operations
     public long addMateri(Materi materi) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
         values.put(COLUMN_NAMA_PELAJARAN, materi.getNamaPelajaran());
         values.put(COLUMN_JUDUL_MATERI, materi.getJudulMateri());
+        values.put(COLUMN_HALAMAN, materi.getHalaman());
         values.put(COLUMN_DESKRIPSI, materi.getDeskripsi());
         values.put(COLUMN_GURU_PENGAJAR, materi.getGuruPengajar());
         values.put(COLUMN_DEADLINE, materi.getDeadline());
+        values.put(COLUMN_JENIS_TUGAS, materi.getJenisTugas());
+        values.put(COLUMN_IS_KELOMPOK, materi.getIsKelompok());
+        values.put(COLUMN_ANGGOTA_KELOMPOK, materi.getAnggotaKelompok());
+        values.put(COLUMN_STATUS_SELESAI, materi.getStatusSelesai());
 
         return db.insert(TABLE_MATERI, null, values);
     }
 
-    public List<Materi> getAllMateri() {
+    public List<Materi> getAllMateri(int statusSelesai) {
         List<Materi> materiList = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
-        String query = "SELECT * FROM " + TABLE_MATERI + " ORDER BY " + COLUMN_MATERI_ID + " DESC";
-        Cursor cursor = db.rawQuery(query, null);
+        String query = "SELECT * FROM " + TABLE_MATERI 
+                + " WHERE " + COLUMN_STATUS_SELESAI + " = ?"
+                + " ORDER BY " + COLUMN_MATERI_ID + " DESC";
+        Cursor cursor = db.rawQuery(query, new String[]{String.valueOf(statusSelesai)});
 
         if (cursor.moveToFirst()) {
             do {
@@ -149,9 +159,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 materi.setId(cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_MATERI_ID)));
                 materi.setNamaPelajaran(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_NAMA_PELAJARAN)));
                 materi.setJudulMateri(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_JUDUL_MATERI)));
+                materi.setHalaman(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_HALAMAN)));
                 materi.setDeskripsi(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DESKRIPSI)));
                 materi.setGuruPengajar(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_GURU_PENGAJAR)));
                 materi.setDeadline(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DEADLINE)));
+                materi.setJenisTugas(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_JENIS_TUGAS)));
+                materi.setIsKelompok(cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_IS_KELOMPOK)));
+                materi.setAnggotaKelompok(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_ANGGOTA_KELOMPOK)));
+                materi.setStatusSelesai(cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_STATUS_SELESAI)));
                 materiList.add(materi);
             } while (cursor.moveToNext());
         }
@@ -169,9 +184,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             materi.setId(cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_MATERI_ID)));
             materi.setNamaPelajaran(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_NAMA_PELAJARAN)));
             materi.setJudulMateri(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_JUDUL_MATERI)));
+            materi.setHalaman(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_HALAMAN)));
             materi.setDeskripsi(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DESKRIPSI)));
             materi.setGuruPengajar(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_GURU_PENGAJAR)));
             materi.setDeadline(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DEADLINE)));
+            materi.setJenisTugas(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_JENIS_TUGAS)));
+            materi.setIsKelompok(cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_IS_KELOMPOK)));
+            materi.setAnggotaKelompok(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_ANGGOTA_KELOMPOK)));
+            materi.setStatusSelesai(cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_STATUS_SELESAI)));
             cursor.close();
             return materi;
         }
@@ -183,12 +203,25 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         ContentValues values = new ContentValues();
         values.put(COLUMN_NAMA_PELAJARAN, materi.getNamaPelajaran());
         values.put(COLUMN_JUDUL_MATERI, materi.getJudulMateri());
+        values.put(COLUMN_HALAMAN, materi.getHalaman());
         values.put(COLUMN_DESKRIPSI, materi.getDeskripsi());
         values.put(COLUMN_GURU_PENGAJAR, materi.getGuruPengajar());
         values.put(COLUMN_DEADLINE, materi.getDeadline());
+        values.put(COLUMN_JENIS_TUGAS, materi.getJenisTugas());
+        values.put(COLUMN_IS_KELOMPOK, materi.getIsKelompok());
+        values.put(COLUMN_ANGGOTA_KELOMPOK, materi.getAnggotaKelompok());
+        values.put(COLUMN_STATUS_SELESAI, materi.getStatusSelesai());
 
         return db.update(TABLE_MATERI, values, COLUMN_MATERI_ID + " = ?",
                 new String[]{String.valueOf(materi.getId())});
+    }
+
+    public int updateMateriStatus(int id, int status) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COLUMN_STATUS_SELESAI, status);
+        return db.update(TABLE_MATERI, values, COLUMN_MATERI_ID + " = ?",
+                new String[]{String.valueOf(id)});
     }
 
     public void deleteMateri(int id) {
@@ -196,14 +229,15 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.delete(TABLE_MATERI, COLUMN_MATERI_ID + " = ?", new String[]{String.valueOf(id)});
     }
 
-    public List<Materi> searchMateri(String query) {
+    public List<Materi> searchMateri(String query, int statusSelesai) {
         List<Materi> materiList = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
-        String searchQuery = "SELECT * FROM " + TABLE_MATERI + " WHERE "
+        String searchQuery = "SELECT * FROM " + TABLE_MATERI + " WHERE ("
                 + COLUMN_NAMA_PELAJARAN + " LIKE ? OR "
                 + COLUMN_JUDUL_MATERI + " LIKE ? OR "
-                + COLUMN_GURU_PENGAJAR + " LIKE ?";
-        String[] selectionArgs = {"%" + query + "%", "%" + query + "%", "%" + query + "%"};
+                + COLUMN_GURU_PENGAJAR + " LIKE ?) AND "
+                + COLUMN_STATUS_SELESAI + " = ?";
+        String[] selectionArgs = {"%" + query + "%", "%" + query + "%", "%" + query + "%", String.valueOf(statusSelesai)};
 
         Cursor cursor = db.rawQuery(searchQuery, selectionArgs);
 
@@ -213,9 +247,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 materi.setId(cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_MATERI_ID)));
                 materi.setNamaPelajaran(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_NAMA_PELAJARAN)));
                 materi.setJudulMateri(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_JUDUL_MATERI)));
+                materi.setHalaman(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_HALAMAN)));
                 materi.setDeskripsi(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DESKRIPSI)));
                 materi.setGuruPengajar(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_GURU_PENGAJAR)));
                 materi.setDeadline(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DEADLINE)));
+                materi.setJenisTugas(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_JENIS_TUGAS)));
+                materi.setIsKelompok(cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_IS_KELOMPOK)));
+                materi.setAnggotaKelompok(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_ANGGOTA_KELOMPOK)));
+                materi.setStatusSelesai(cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_STATUS_SELESAI)));
                 materiList.add(materi);
             } while (cursor.moveToNext());
         }
@@ -223,7 +262,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return materiList;
     }
 
-    // ========== CATATAN GURU OPERATIONS ==========
+    // ========== CATATAN OPERATIONS ==========
 
     public long addCatatanGuru(CatatanGuru catatan) {
         SQLiteDatabase db = this.getWritableDatabase();
@@ -277,6 +316,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         values.put(COLUMN_CATATAN, catatan.getCatatan());
         values.put(COLUMN_KOMMENTAR_KELAS, catatan.getKomentarKelas());
 
+        // Correctly update using unique ID to avoid deleting the note
         return db.update(TABLE_CATATAN_GURU, values, COLUMN_CATATAN_ID + " = ?",
                 new String[]{String.valueOf(catatan.getId())});
     }

@@ -23,8 +23,8 @@ import java.util.List;
 import java.util.Locale;
 
 public class CatatanGuruFragment extends Fragment {
-    private EditText etCatatan, etKomentar;
-    private Button btnSimpanCatatan, btnSimpanKomentar;
+    private EditText etCatatan;
+    private Button btnSimpanCatatan;
     private RecyclerView recyclerView;
     private CatatanGuruAdapter adapter;
     private List<CatatanGuru> catatanList;
@@ -38,9 +38,7 @@ public class CatatanGuruFragment extends Fragment {
         databaseHelper = new DatabaseHelper(getContext());
 
         etCatatan = view.findViewById(R.id.etCatatan);
-        etKomentar = view.findViewById(R.id.etKomentar);
         btnSimpanCatatan = view.findViewById(R.id.btnSimpanCatatan);
-        btnSimpanKomentar = view.findViewById(R.id.btnSimpanKomentar);
         recyclerView = view.findViewById(R.id.recyclerViewCatatan);
 
         // Setup RecyclerView
@@ -53,8 +51,6 @@ public class CatatanGuruFragment extends Fragment {
         loadCatatanData();
 
         btnSimpanCatatan.setOnClickListener(v -> simpanCatatan());
-
-        btnSimpanKomentar.setOnClickListener(v -> simpanKomentar());
 
         // Setup listener untuk edit/delete
         adapter.setOnItemClickListener(new CatatanGuruAdapter.OnItemClickListener() {
@@ -74,17 +70,16 @@ public class CatatanGuruFragment extends Fragment {
 
     private void simpanCatatan() {
         String catatan = etCatatan.getText().toString().trim();
-        String komentar = etKomentar.getText().toString().trim();
 
         if (!catatan.isEmpty()) {
             String timestamp = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(new Date());
-            CatatanGuru catatanGuru = new CatatanGuru(catatan, komentar, timestamp);
+            // Gunakan komentar kosong karena form input komentar tidak ada di layout
+            CatatanGuru catatanGuru = new CatatanGuru(catatan, "", timestamp);
 
             long result = databaseHelper.addCatatanGuru(catatanGuru);
             if (result != -1) {
                 Toast.makeText(getContext(), "Catatan disimpan", Toast.LENGTH_SHORT).show();
                 etCatatan.setText("");
-                etKomentar.setText("");
                 loadCatatanData(); // Refresh list
             } else {
                 Toast.makeText(getContext(), "Gagal menyimpan catatan", Toast.LENGTH_SHORT).show();
@@ -94,39 +89,16 @@ public class CatatanGuruFragment extends Fragment {
         }
     }
 
-    private void simpanKomentar() {
-        String komentar = etKomentar.getText().toString().trim();
-
-        if (!komentar.isEmpty()) {
-            String catatan = etCatatan.getText().toString().trim();
-            String timestamp = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(new Date());
-            CatatanGuru catatanGuru = new CatatanGuru(catatan, komentar, timestamp);
-
-            long result = databaseHelper.addCatatanGuru(catatanGuru);
-            if (result != -1) {
-                Toast.makeText(getContext(), "Komentar disimpan", Toast.LENGTH_SHORT).show();
-                etCatatan.setText("");
-                etKomentar.setText("");
-                loadCatatanData(); // Refresh list
-            } else {
-                Toast.makeText(getContext(), "Gagal menyimpan komentar", Toast.LENGTH_SHORT).show();
-            }
-        } else {
-            Toast.makeText(getContext(), "Komentar tidak boleh kosong", Toast.LENGTH_SHORT).show();
-        }
-    }
-
     private void editCatatan(int position) {
         CatatanGuru catatan = adapter.getItemAtPosition(position);
         if (catatan != null) {
             etCatatan.setText(catatan.getCatatan());
-            etKomentar.setText(catatan.getKomentarKelas());
 
-            // Hapus catatan lama untuk edit
+            // Hapus catatan lama untuk diedit (user akan menyimpan ulang catatan barunya)
             databaseHelper.deleteCatatanGuru(catatan.getId());
             loadCatatanData();
 
-            Toast.makeText(getContext(), "Edit catatan - isi form dan simpan", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), "Silakan ubah catatan pada kolom input di atas lalu simpan", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -139,13 +111,25 @@ public class CatatanGuruFragment extends Fragment {
         }
     }
 
+    public void refreshData() {
+        loadCatatanData();
+    }
+
+    public void performSearch(String query) {
+        if (databaseHelper != null && adapter != null) {
+            catatanList.clear();
+            if (query.isEmpty()) {
+                catatanList.addAll(databaseHelper.getAllCatatanGuru());
+            } else {
+                catatanList.addAll(databaseHelper.searchCatatanGuru(query));
+            }
+            adapter.updateList(catatanList);
+        }
+    }
+
     private void loadCatatanData() {
         catatanList.clear();
         catatanList.addAll(databaseHelper.getAllCatatanGuru());
         adapter.updateList(catatanList);
-
-        if (catatanList.isEmpty()) {
-            Toast.makeText(getContext(), "Belum ada catatan", Toast.LENGTH_SHORT).show();
-        }
     }
 }

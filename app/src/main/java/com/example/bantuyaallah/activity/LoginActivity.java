@@ -26,8 +26,6 @@ public class LoginActivity extends AppCompatActivity {
         databaseHelper = new DatabaseHelper(this);
         sessionManager = new SessionManager(this);
 
-        sessionManager.logout();
-
         if (sessionManager.isLoggedIn()) {
             redirectToMain();
             return;

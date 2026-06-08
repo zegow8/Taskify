@@ -59,16 +59,23 @@
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Materi"
+            android:text="Belum Kelar"
             android:minHeight="48dp"
-            android:contentDescription="Tab untuk halaman materi" />
+            android:contentDescription="Tab untuk tugas belum kelar" />
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Dah Kelar"
+            android:minHeight="48dp"
+            android:contentDescription="Tab untuk tugas dah kelar" />
 
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Catatan"
             android:minHeight="48dp"
-            android:contentDescription="Tab untuk halaman tugas" />
+            android:contentDescription="Tab untuk catatan motivasi" />
 
     </com.google.android.material.tabs.TabLayout>
 

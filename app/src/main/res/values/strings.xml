@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">RUANGMURID</string>
+    <string name="app_name">Taskify</string>
     <string name="login">Login</string>
     <string name="register">Daftar</string>
     <string name="username">Username</string>
@@ -7,13 +7,25 @@
     <string name="email">Email</string>
     <string name="confirm_password">Konfirmasi Password</string>
     <string name="nama_pelajaran">Nama Pelajaran</string>
-    <string name="judul_materi">Judul Materi</string>
+    <string name="judul_materi">Judul PR / Tugas</string>
     <string name="deskripsi">Deskripsi</string>
     <string name="guru_pengajar">Guru Pengajar</string>
     <string name="deadline">Deadline</string>
     <string name="simpan">Simpan</string>
     <string name="edit">Edit</string>
     <string name="hapus">Hapus</string>
-    <string name="catatan_guru">Catatan Guru</string>
-    <string name="komentar_kelas">Komentar Kelas</string>
+    <string name="catatan_guru">Catatan Motivasi</string>
+    <string name="komentar_kelas">Komentar</string>
+    
+    <!-- New Strings for Taskify -->
+    <string name="tugas_belum_kelar">Tugas Saat Ini</string>
+    <string name="tugas_dah_kelar">Tugas Selesai</string>
+    <string name="halaman">Halaman</string>
+    <string name="jenis_tugas">Jenis Tugas</string>
+    <string name="tugas_kelompok">Tugas Kelompok</string>
+    <string name="anggota_kelompok">Anggota Kelompok</string>
+    <string name="konfirmasi_hapus">Apakah Anda yakin ingin menghapus data ini?</string>
+    <string name="ya">Ya</string>
+    <string name="tidak">Tidak</string>
+    <string name="cancel">Batal</string>
 </resources>
